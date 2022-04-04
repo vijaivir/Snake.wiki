@@ -4,7 +4,7 @@ Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-jav
 
 ## Selected Issues (Feature/Bug)
 
-is functionality is part of the `Player` it makes sense to move it to the class.
+
 
 ## Implementation
 
