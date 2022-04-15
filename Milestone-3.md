@@ -14,8 +14,12 @@ Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-jav
 
 
 ## Team work log 
-| Member(s) | Task                                                                         | Time Spent |
-| --------- | ---------------------------------------------------------------------------- | ---------- |
-| All       | Searched for new Java project.                                               | 20 mins    |
-| Owen & Jai| Added Issues                                                                 | 10 mins    |
-| Karen     | Organized Wiki                                                               | 10 mins    |
+| Member(s)  | Task                                                 | Time Spent |
+| ---------- | ---------------------------------------------------- | ---------- |
+| All        | Searched for new Java project.                       | 20 mins    |
+| Owen & Jai | Added Issues                                         | 10 mins    |
+| Karen      | Organized Wiki                                       | 10 mins    |
+| Owen       | Setup Maven build script                             | 30 mins    |
+| Owen       | Created main menu                                    | 1 hour     |
+| Owen       | Setup test framework and debugged headless/GUI issue | 1 hour     |
+
