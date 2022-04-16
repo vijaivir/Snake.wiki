@@ -22,4 +22,5 @@ Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-jav
 | Owen       | Setup Maven build script                             | 30 mins    |
 | Owen       | Created main menu                                    | 1 hour     |
 | Owen       | Setup test framework and debugged headless/GUI issue | 1 hour     |
+| Owen       | Implemented two player game mode                     | 5 hours    |
 
