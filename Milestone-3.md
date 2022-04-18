@@ -88,6 +88,9 @@ Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
 | Owen       | Setup test framework and debugged headless/GUI issue | 1 hour     |
 | Karen      | Added Unit Tests                                     | 1.5 hours  |
 | Owen       | Implemented two player game mode                     | 5 hours    |
+| Jai        | Game panel debugging                                 | 30 mins    |
+| Jai        | Improve Main Menu UI                                 | 2 hours    |
 | Karen      | Added pause functionality and test                   | 3 hours    |
 | Karen      | Added to Wiki                                        | 1 hour     |
+| Jai        | Added to Wiki                                        | 1 hour     | 
 
