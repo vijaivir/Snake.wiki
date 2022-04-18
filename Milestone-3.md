@@ -34,6 +34,13 @@ When the game was first forked from the original repository, the play space had 
 
 When the two-player mode was added, the bug was resolved with the exception of one extra grey box being spawned in the single-player mode. This was due to the call being made to the `ThreadsController.java` class from the `Window.java` [class](https://github.com/realjaidhaliwal/Snake/blob/1526a07bda563bdf7a163a7b8c0c15a5f73506e3/src/main/java/com/snake/game/Window.java#L43). The call for both the single and two-player game modes were passing a tuple representing the starting position of the snake head, but this did not have any function in the single-player mode. Although the bug took some time in finding, it was a simple fix by separating the call from `Window.java` based on the game mode. 
 
+### Added Two-Player Mode
+
+### Added Main Menu
+Originally, the game did not have a main menu. When the game was launched, it opened a panel with the game already being started but with the addition of the two-player mode, it made sense to add a menu where the user could select a game mode and a place to provide them with instructions on the new features. 
+
+The current menu is showcased in the following screenshot:
+![Screen Shot 2022-04-18 at 1 58 11 PM](https://user-images.githubusercontent.com/91633223/163877822-bd77ddfd-d77b-417d-9bfc-4bf5f08debd8.png)
 
 ## Tests 
 Unit tests were added for DataOfSquare, KeyboardListener, SquarePanel, Tuple and Window to ensure that none of the in class functionalities were affected by the addition/modifications. All tests were run when code was committed to a pull request or when a pull request was merged.
