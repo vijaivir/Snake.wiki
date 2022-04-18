@@ -37,7 +37,7 @@ When the two-player mode was added, the bug was resolved with the exception of o
 ### Added Two-Player Mode
 
 ### Added Main Menu
-Originally, the game did not have a main menu. When the game was launched, it opened a panel with the game already being started but with the addition of the two-player mode, it made sense to add a menu where the user could select a game mode and a place to provide them with instructions on the new features. 
+Originally, the game did not have a main menu. When the game was launched, it opened a panel with the game already being started but with the addition of the two-player mode, it made sense to add a menu where the user could select a game mode and a place to provide them with instructions on the new features. **_***Implementation details here***_**
 
 The current menu is showcased in the following screenshot:
 
