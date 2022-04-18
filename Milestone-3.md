@@ -39,7 +39,7 @@ When the two-player mode was added, the bug was resolved with the exception of o
 ### Added Main Menu
 Originally, the game did not have a main menu. When the game was launched, it opened a panel with the game already being started but with the addition of the two-player mode, it made sense to add a menu where the user could select a game mode and a place to provide them with instructions on the new features. **_***Implementation details here***_**
 
-The current main menu is a `BoxLayout()` implementation of `JPanel`, which is a generic lightweight container on which the game is displayed. It is showcased in the following screenshot:
+The current main menu is a `BoxLayout()` implementation of `JPanel`, which is a generic lightweight container on which the game is displayed. The menu is showcased in the following screenshot:
 
 ![Screen Shot 2022-04-18 at 1 58 11 PM](https://user-images.githubusercontent.com/91633223/163878075-5e34c510-e333-4e74-b656-8b33f2cf697d.png)
 
