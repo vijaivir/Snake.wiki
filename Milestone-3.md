@@ -27,7 +27,7 @@ The rest of the pause functionality is implemented in the ThreadsController clas
 Below is a picture of the pop-up that is displayed when ESC button is pressed:
 <img width="689" alt="Screen Shot 2022-04-17 at 10 43 49 PM" src="https://user-images.githubusercontent.com/70666840/163763353-4c3fdc1c-f1bd-4109-95e0-0f29906a38cb.png">
 
-### Extra Grey Boxes Bug
+### Extra Grey Boxes (Bug)
 When the game was first forked from the original repository, the play space had extra grey boxes displaying on screen that didn't have any functionality as shown in the screenshot below:
 
 ![Screen Shot 2022-04-04 at 5 04 56 PM](https://user-images.githubusercontent.com/91633223/163874385-73136c7f-402d-4a3e-a79f-2376269a13c3.png)
