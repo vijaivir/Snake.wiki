@@ -32,7 +32,7 @@ When the game was first forked from the original repository, the play space had 
 
 ![Screen Shot 2022-04-04 at 5 04 56 PM](https://user-images.githubusercontent.com/91633223/163874385-73136c7f-402d-4a3e-a79f-2376269a13c3.png)
 
-When the two-player mode was added, the bug was resolved with the exception of one extra grey box being spawned in the single-player mode. It was discovered that 
+When the two-player mode was added, the bug was resolved with the exception of one extra grey box being spawned in the single-player mode. This was due to the call being made to the `ThreadsController.java` class from the `Window.java` [class](https://github.com/realjaidhaliwal/Snake/blob/1526a07bda563bdf7a163a7b8c0c15a5f73506e3/src/main/java/com/snake/game/Window.java#L43). The call for both the single and two-player game modes were passing a tuple representing the starting position of the snake head, but this did not have any function in the single-player mode. Although the bug took some time in finding, it was a simple fix by separating the call from `Window.java` based on the game mode. 
 
 
 ## Tests 
