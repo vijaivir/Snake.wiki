@@ -25,6 +25,7 @@ Overview:
 This pause functionality is evoked by pressing the ESC key. This was done by adding a case for key 27 (the ESC key) in KeyboardListener class. A "paused" boolean was added in ThreadsController and initialized to the value of false. If the ESC key is pressed, the "paused" boolean will be assigned the value of true. 
 The rest of the pause functionality is implemented in the ThreadsController class, specifically in the run and pause functions. As the main logic of this snake game is implemented in the run function, the "paused" boolean's value is checked continuously in the while loop of the run function. If the "paused" boolean has a value of true, the pause function will be called and a modal dialog box (a pop-up) will be created with a button for players to return to the game. When this button is clicked, the "paused" boolean is assigned the value of false and the program continues in the while loop of the run function and game is continued from where it was left off. 
 Below is a picture of the pop-up that is displayed when ESC button is pressed:
+
 <img width="689" alt="Screen Shot 2022-04-17 at 10 43 49 PM" src="https://user-images.githubusercontent.com/70666840/163763353-4c3fdc1c-f1bd-4109-95e0-0f29906a38cb.png">
 
 ### Extra Grey Boxes (Bug)
