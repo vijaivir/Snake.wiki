@@ -8,8 +8,9 @@ The project is a java-based implementation of the classic snake game with a user
 Since this was a relatively small project, we brainstormed ideas on how we could enhance the game and remove bugs. Some of the issues identified were simple to fix but some features such as the two-player mode and pause functionality required a significant amount of time to implement. Below are the features/bugs that were selected and the responsible team member for each implementation:
 * Pause Functionality - Karen
 * Extra Grey Boxes Bug - Jai
-* Added Main Menu - Owen
-* Main Menu Arrangement - Jai
+* Main Menu 
+	* Implementation - Owen
+	* Formatting - Jai
 * Two-player Mode - Owen
 * ...
 
@@ -35,19 +36,27 @@ When the game was first forked from the original repository, the play space had 
 
 When the two-player mode was added, the bug was resolved with the exception of one extra grey box being spawned in the single-player mode. This was due to the call being made to the `ThreadsController.java` class from the `Window.java` [class](https://github.com/realjaidhaliwal/Snake/blob/1526a07bda563bdf7a163a7b8c0c15a5f73506e3/src/main/java/com/snake/game/Window.java#L43). The call for both the single and two-player game modes were passing a tuple representing the starting position of the snake head, but this did not have any function in the single-player mode. Although the bug took some time in finding, it was a simple fix by separating the call from `Window.java` based on the game mode. 
 
-### Added Two-Player Mode
-
-
 ### Added Main Menu
-Originally, the game did not have a main menu. When the game was launched, it opened a panel with the game already being started but with the addition of the two-player mode, it made sense to add a menu where the user could select a game mode and a place to provide them with instructions on the new features. **_***Implementation details here***_**
+Originally, the game did not have a main menu. When the game was launched, it opened a panel with the game already started. In order to implement the addition of the two-player mode, a menu was needed to select a game mode. This was done by adding a new class, `MainMenu`,  to instantiate the existing `Window` class with parameters determining game mode behaviour.
 
-The current main menu is a `BoxLayout()` implementation of `JPanel`, which is a generic lightweight container on which the game is displayed. The menu is showcased in the following screenshot:
+Later the format of the page was improved and an instruction blurb added. The current main menu is a `BoxLayout()` implementation of `JPanel`, which is a generic lightweight container on which the game is displayed. The menu is showcased in the following screenshot:
 
 ![Screen Shot 2022-04-18 at 1 58 11 PM](https://user-images.githubusercontent.com/91633223/163878075-5e34c510-e333-4e74-b656-8b33f2cf697d.png)
 
+### Added Two-Player Mode
+Adding a second player was performed by implementing support for a secondary game mode in which two "snakes" are run in parallel, with alternate keys to control the second snake. This game mode differs on a gameplay level to the original in that the objective becomes to outlast the other player rather than achieve a high score. 
+
+As mentioned in the section above, the `MainMenu` class was implemented to support the selection of a game mode. 
+
+The `KeyboardListener` class controls the handling of keyboard input and inputs for the second snake were added.
+
+The game logic is entirely handled in the `ThreadHadler` class which extends Java's `Thread` class. This is not great design, and if we had used this for our milestone 2 project there would be ample refactorings to be made. For example, a `Snake` class would have been useful in implementing a second snake. However, this refactoring is outside of the scope of this project, so the methods in the `ThreadHadler` class were instead modified as is. A second set of information was implemented for the second snake (a positions array of `Tuple`s, head location, length and direction). A second constructor handling the input of two initial positions and a second mode of the `run` method were created. Most of the methods were modified to handle the second set set of data and handle collisions between the two snakes and an additional helper method was added. The game end condition was also distinguished between the modes of player loss for one player or a tie if the players die at the same time. Various method and variable names were also changed as the original author appears to be French and many names were in partial French of poorly translated.
 
 ## Tests 
-Unit tests were added for DataOfSquare, KeyboardListener, SquarePanel, Tuple and Window to ensure that none of the in class functionalities were affected by the addition/modifications. All tests were run when code was committed to a pull request or when a pull request was merged.
+The unit tests added and the testing protocols used to test game play are described in the following sections.
+
+### Unit Tests
+Unit tests were added for `DataOfSquare`, `KeyboardListener`, `SquarePanel`, `Tuple` and `Window` to ensure that none of the in class functionalities were affected by the addition/modifications. All tests were run when code was committed to a pull request or when a pull request was merged.
 
 Additionally a test was added to test the pause functionality. This test would just confirm that pressing the ESC key did evoke the program to go into "pause" state.
 
@@ -77,6 +86,80 @@ Results :
 Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
 ```
 
+### Testing Game Play 
+The following test cases were used to very game play functionality.
+
+#### TC-1: Singleplayer
+##### Steps
+1. Begin at the main menu
+2. Select "One Player" button
+	1. Verify that the window closes and a new window opens
+	2. Verify that a snake (sequence of black tiles) of length 3 appears in the middle of window and begins moving right
+	3. Verify that a food (blue tile) appears in the bottom right.
+4. Press the up, left, down and then right arrow keys, leaving a delay between each press
+	1. Verify the snake turns upwards, left, downwards and then right with each respective key press
+5. Navigate the snake to the food tile
+	1. Verify the snake increases in length by one
+	2. Verify the food disappears 
+	3. Verify a new food appears
+6. Navigate the snake to collide with it's body, consume more food to increase length if needed
+	1. Verify the game ends
+	2. Verify the log message "Player1 died"
+
+##### Result
+![Pasted image 20220418163717](https://user-images.githubusercontent.com/18747212/163894335-e307ef4e-d63b-4f62-9aec-5224871f8204.png)
+
+#### TC-2: Twoplayer
+##### Steps
+1. Begin at the main menu
+2. Select "Two Player" button
+	1. Verify that the window closes and a new window opens
+	2. Verify that a snake (sequence of black tiles) of length 3 appears in the top left quarter of window and begins moving right, this is snake 1
+	3. Verify that a snake of length 3 appears in the bottom right quarter of window and begins moving right, this is snake 2
+	4. Verify that a food (blue tile) appears in the bottom right.
+4. Press the up, left, down and then right arrow keys, leaving a delay between each press
+	1. Verify snake 1 turns upwards, left, downwards and then right with each respective key press
+4. Press the W, A, S and then D keys, leaving a delay between each press
+	1. Verify snake 2 turns upwards, left, downwards and then right with each respective key press
+5. Navigate snake 1 to the food tile
+	1. Verify the snake increases in length by one
+	2. Verify the food disappears 
+	3. Verify a new food appears
+6. Repeat Step 5. with snake 2 and the new food
+7. Navigate snake 1 to collide with it's body, consume more food to increase length if needed
+	1. Verify the game ends
+	2. Verify the log message "Player1 died"
+8. Repeat Steps 1. and 2.
+9. Navigate snake 1 to collide with the other snake's body
+	1. Verify the game ends
+	2. Verify the log message "Player1 died"
+10. Repeat Steps 1. and 2.
+11. Repeat Steps 7. thru 9. but with snake 2 and verify the log message "Player2 died"
+10. Repeat Steps 1. and 2.
+11. Navigate the snakes so they collide
+	1. Verify the game ends
+	2. Verify the log message "Tie"
+
+##### Results
+Snake 1 self collision
+
+![image](https://user-images.githubusercontent.com/18747212/163894804-32f1ed8f-8c5c-4fc5-ac63-220277475092.png)
+
+Snake 1 enemy collision
+
+![image](https://user-images.githubusercontent.com/18747212/163894678-bca24024-dead-44ab-a59c-7d14b78c277b.png)
+
+Snake 2 self collision
+
+![image](https://user-images.githubusercontent.com/18747212/163894912-96867e63-8a44-4933-b4f0-e52c72cd7f4d.png)
+
+Snake 2 enemy collision
+
+![image](https://user-images.githubusercontent.com/18747212/163895016-2f7ce2cd-0c77-4915-a815-dec868e0ab19.png)
+
+Tie
+
+![image](https://user-images.githubusercontent.com/18747212/163894490-3c14d752-768a-43ff-85f6-3be384dd1063.png)
 
 
 ## Team work log 
@@ -92,7 +175,8 @@ Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
 | Owen       | Implemented two player game mode                     | 5 hours    |
 | Jai        | Game panel debugging                                 | 30 mins    |
 | Jai        | Improve Main Menu UI                                 | 2 hours    |
+| Owen       | Various PR reviews and fixing git issues             | 2 hours    |
 | Karen      | Added pause functionality and test                   | 3 hours    |
 | Karen      | Added to Wiki                                        | 1 hour     |
-| Jai        | Added to Wiki                                        | 1 hour     | 
-
+| Jai        | Added to Wiki                                        | 1 hour     |
+| Owen       | Added to Wiki                                        | 2 hours    |
