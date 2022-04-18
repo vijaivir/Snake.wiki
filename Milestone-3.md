@@ -8,7 +8,8 @@ The project is a java-based implementation of the classic snake game with a user
 Since this was a relatively small project, we brainstormed ideas on how we could enhance the game and remove bugs. Some of the issues identified were simple to fix but some features such as the two-player mode and pause functionality required a significant amount of time to implement. Below are the features/bugs that were selected and the responsible team member for each implementation:
 * Pause Functionality - Karen
 * Extra Grey Boxes Bug - Jai
-* Rearrange Main Menu - Jai
+* Added Main Menu - Owen
+* Main Menu Arrangement - Jai
 * Two-player Mode - Owen
 * ...
 
