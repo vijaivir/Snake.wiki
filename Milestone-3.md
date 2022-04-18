@@ -40,7 +40,9 @@ When the two-player mode was added, the bug was resolved with the exception of o
 Originally, the game did not have a main menu. When the game was launched, it opened a panel with the game already being started but with the addition of the two-player mode, it made sense to add a menu where the user could select a game mode and a place to provide them with instructions on the new features. 
 
 The current menu is showcased in the following screenshot:
-![Screen Shot 2022-04-18 at 1 58 11 PM](https://user-images.githubusercontent.com/91633223/163877822-bd77ddfd-d77b-417d-9bfc-4bf5f08debd8.png)
+
+![Screen Shot 2022-04-18 at 1 58 11 PM](https://user-images.githubusercontent.com/91633223/163878075-5e34c510-e333-4e74-b656-8b33f2cf697d.png)
+
 
 ## Tests 
 Unit tests were added for DataOfSquare, KeyboardListener, SquarePanel, Tuple and Window to ensure that none of the in class functionalities were affected by the addition/modifications. All tests were run when code was committed to a pull request or when a pull request was merged.
