@@ -1,16 +1,58 @@
-## Introduction (Update!)
-
-Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-java) for Milestone 1 was comparatively small and we were unable to recognize sufficient code smells and refactoring opportunities. After exploring several projects, we decided to work on JAdventure, a text-based Role Playing Game (RPG) written in Java. We chose this project as we were able to identify a variety of code smells and it had a greater unit test coverage.  
+## Introduction
+Our previous projects chosen for milestone 1 and 2 did not contain many bugs or opportunities for new feature implementations. After exploring several projects, we chose this Snake game written in Java. We were able to identify bugs and potential new features from inspecting the issue tracker of the original repository, inspecting the code and executing the game ourselves.
+An overview of the game, the snake game has a snake and food blocks. Everytime the snake collides with the food block, the length of the snake increases by one. Additionally the game will end if the snake collides with its self.
+ 
 
 ## Selected Issues (Feature/Bug)
-
+Below are the features/bugs that were selected and the responsible team member for each implementation:
+* Pause Functionality- Karen
 
 
 ## Implementation
+### Pause Functionality
+Overview:
+* ESC key added to KeyboardListener
+* "paused" boolean added to ThreadsController
+* "paused" boolean continuously checked in run function of ThreadsController
+* pause function in ThreadsController evokes modal dialog box
 
+This pause functionality is evoked by pressing the ESC key. This was done by adding a case for key 27 (the ESC key) in KeyboardListener class. A "paused" boolean was added in ThreadsController and initialized to the value of false. If the ESC key is pressed, the "paused" boolean will be assigned the value of true. 
+The rest of the pause functionality is implemented in the ThreadsController class, specifically in the run and pause functions. As the main logic of this snake game is implemented in the run function, the "paused" boolean's value is checked continuously in the while loop of the run function. If the "paused" boolean has a value of true, the pause function will be called and a modal dialog box (a pop-up) will be created with a button for players to return to the game. When this button is clicked, the "paused" boolean is assigned the value of false and the program continues in the while loop of the run function and game is continued from where it was left off. 
+Below is a picture of the pop-up that is displayed when ESC button is pressed:
+<img width="689" alt="Screen Shot 2022-04-17 at 10 43 49 PM" src="https://user-images.githubusercontent.com/70666840/163763353-4c3fdc1c-f1bd-4109-95e0-0f29906a38cb.png">
 
 
 ## Tests 
+Unit tests were added for DataOfSquare, KeyboardListener, SquarePanel, Tuple and Window to ensure that none of the in class functionalities were affected by the addition/modifications. All tests were run when code was committed to a pull request or when a pull request was merged.
+
+Additionally a test was added to test the pause functionality. This test would just confirm that pressing the ESC key did evoke the program to go into "pause" state.
+
+All tests are passing as seen below:
+
+```Bash
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running test.java.com.snake.game.MainTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.142 sec
+Running com.snake.game.SquarePanelTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.692 sec
+Running com.snake.game.KeyboardListenerTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 sec
+Running com.snake.game.TupleTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 sec
+Running com.snake.game.DataOfSquareTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 sec
+Running com.snake.game.WindowTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 sec
+Running com.snake.game.PauseTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 sec
+
+Results :
+
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+```
+
 
 
 ## Team work log 
@@ -22,5 +64,8 @@ Our initial [project](https://github.com/realjaidhaliwal/game-of-life-modern-jav
 | Owen       | Setup Maven build script                             | 30 mins    |
 | Owen       | Created main menu                                    | 1 hour     |
 | Owen       | Setup test framework and debugged headless/GUI issue | 1 hour     |
+| Karen      | Added Unit Tests                                     | 1.5 hours  |
 | Owen       | Implemented two player game mode                     | 5 hours    |
+| Karen      | Added pause functionality and test                   | 3 hours    |
+| Karen      | Added to Wiki                                        | 1 hour     |
 
