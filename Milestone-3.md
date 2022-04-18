@@ -1,11 +1,16 @@
 ## Introduction
-Our previous projects chosen for milestone 1 and 2 did not contain many bugs or opportunities for new feature implementations. After exploring several projects, we chose this Snake game written in Java. We were able to identify bugs and potential new features from inspecting the issue tracker of the original repository, inspecting the code and executing the game ourselves.
-An overview of the game, the snake game has a snake and food blocks. Everytime the snake collides with the food block, the length of the snake increases by one. Additionally the game will end if the snake collides with its self.
+Our previous projects chosen for milestone 1 and 2 did not contain many bugs or opportunities for new feature implementations. After exploring several projects, we chose this Snake game written in Java. We were able to identify bugs and potential new features from inspecting the issue tracker of the original repository, inspecting the code, and executing the game ourselves.
+
+The project is a java-based implementation of the classic snake game with a user controlled snake with the objective of eating food blocks. Every time the snake collides with the food block, the length of the snake increases by one, and the game ends if the snake collides with itself.
  
 
 ## Selected Issues (Feature/Bug)
-Below are the features/bugs that were selected and the responsible team member for each implementation:
-* Pause Functionality- Karen
+Since this was a relatively small project, we brainstormed ideas on how we could enhance the game and remove bugs. Some of the issues identified were simple to fix but some features such as the two-player mode and pause functionality required a significant amount of time to implement. Below are the features/bugs that were selected and the responsible team member for each implementation:
+* Pause Functionality - Karen
+* Extra Grey Boxes Bug - Jai
+* Rearrange Main Menu - Jai
+* Two-player Mode - Owen
+* ...
 
 
 ## Implementation
