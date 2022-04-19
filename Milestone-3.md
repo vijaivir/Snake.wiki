@@ -187,6 +187,7 @@ Some small enhancements and bugs were also manually tested. For example, the ext
 | Owen       | Various PR reviews and fixing git issues             | 2 hours    |
 | Karen      | Added pause functionality and test                   | 3 hours    |
 | Jai        | Added Scoreboard and Restart Button                  | 2 hours    |
+| Owen       | Made windows close on game end                       | 5 mins     |
 | Karen      | Added to Wiki                                        | 1 hour     |
 | Jai        | Added to Wiki                                        | 1.5 hours  |
 | Owen       | Added to Wiki                                        | 2 hours    |
