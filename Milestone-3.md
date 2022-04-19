@@ -169,7 +169,7 @@ Tie
 
 ![image](https://user-images.githubusercontent.com/18747212/163894490-3c14d752-768a-43ff-85f6-3be384dd1063.png)
 
-Some small enhancements and bugs were also manually tested. For example, the extra grey box was being displayed due to a method call and not a functional problem so it was enough to manually verify that it was no longer being displayed after editing the code. The functionality of the Score feature and Restart button were also manually tested. 
+Some small enhancements and bugs were also manually tested. For example, the extra grey box was being displayed due to a method call and not a functional problem so it was enough to manually verify that it was no longer being displayed after editing the code. The functionality of the Score feature and Restart button were also manually tested to ensure that the existing application was fully functional and the corresponding scores were being updated correctly. 
 
 ## Team work log 
 | Member(s)  | Task                                                 | Time Spent |
