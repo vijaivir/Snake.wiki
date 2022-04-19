@@ -12,7 +12,7 @@ Since this was a relatively small project, we brainstormed ideas on how we could
 	* Implementation - Owen
 	* Formatting - Jai
 * Two-player Mode - Owen
-* ...
+* Scoreboard and Restart Button - Jai
 
 
 ## Implementation
