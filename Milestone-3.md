@@ -89,7 +89,7 @@ Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
 ```
 
 ### Testing Game Play 
-The following test cases were used to very game play functionality.
+The following test cases were used to verify game play functionality.
 
 #### TC-1: Singleplayer
 ##### Steps
