@@ -52,6 +52,8 @@ The `KeyboardListener` class controls the handling of keyboard input and inputs 
 
 The game logic is entirely handled in the `ThreadHadler` class which extends Java's `Thread` class. This is not great design, and if we had used this for our milestone 2 project there would be ample refactorings to be made. For example, a `Snake` class would have been useful in implementing a second snake. However, this refactoring is outside of the scope of this project, so the methods in the `ThreadHadler` class were instead modified as is. A second set of information was implemented for the second snake (a positions array of `Tuple`s, head location, length and direction). A second constructor handling the input of two initial positions and a second mode of the `run` method were created. Most of the methods were modified to handle the second set set of data and handle collisions between the two snakes and an additional helper method was added. The game end condition was also distinguished between the modes of player loss for one player or a tie if the players die at the same time. Various method and variable names were also changed as the original author appears to be French and many names were in partial French of poorly translated.
 
+### Scoreboard and Restart Button
+
 ## Tests 
 The unit tests added and the testing protocols used to test game play are described in the following sections.
 
@@ -177,6 +179,7 @@ Tie
 | Jai        | Improve Main Menu UI                                 | 2 hours    |
 | Owen       | Various PR reviews and fixing git issues             | 2 hours    |
 | Karen      | Added pause functionality and test                   | 3 hours    |
+| Jai        | Added Scoreboard and Restart Button                  | 2 hours    |
 | Karen      | Added to Wiki                                        | 1 hour     |
-| Jai        | Added to Wiki                                        | 1 hour     |
+| Jai        | Added to Wiki                                        | 1.5 hours  |
 | Owen       | Added to Wiki                                        | 2 hours    |
