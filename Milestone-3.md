@@ -53,6 +53,12 @@ The `KeyboardListener` class controls the handling of keyboard input and inputs 
 The game logic is entirely handled in the `ThreadHadler` class which extends Java's `Thread` class. This is not great design, and if we had used this for our milestone 2 project there would be ample refactorings to be made. For example, a `Snake` class would have been useful in implementing a second snake. However, this refactoring is outside of the scope of this project, so the methods in the `ThreadHadler` class were instead modified as is. A second set of information was implemented for the second snake (a positions array of `Tuple`s, head location, length and direction). A second constructor handling the input of two initial positions and a second mode of the `run` method were created. Most of the methods were modified to handle the second set set of data and handle collisions between the two snakes and an additional helper method was added. The game end condition was also distinguished between the modes of player loss for one player or a tie if the players die at the same time. Various method and variable names were also changed as the original author appears to be French and many names were in partial French of poorly translated.
 
 ### Scoreboard and Restart Button
+The original game simply paused when a snake collision occurred and the user would have to close the game and restart it if they wished to play again. The user experience was enhanced by adding a 'Game Over' dialog that appeared in case of a collision with the option to restart the game or quit. This was implemented by modifying the existing `stopTheGame()` method to display a `JOptionPane` dialog box. Additionally, this dialog was also configured to display the final score of each round. 
+
+<img width="262" alt="Screen Shot 2022-04-18 at 7 27 36 PM" src="https://user-images.githubusercontent.com/91633223/163919932-4fea2f98-de2c-44d7-9d02-3bfa9dc35e9a.png">
+<img width="261" alt="Screen Shot 2022-04-18 at 7 28 51 PM" src="https://user-images.githubusercontent.com/91633223/163919936-41ec1483-0f08-480e-be6f-8c4dd05fea3e.png">
+<img width="258" alt="Screen Shot 2022-04-18 at 7 30 08 PM" src="https://user-images.githubusercontent.com/91633223/163919938-015fb8ae-3efe-4940-865a-1e78ab618a9d.png">
+
 
 ## Tests 
 The unit tests added and the testing protocols used to test game play are described in the following sections.
